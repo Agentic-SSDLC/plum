@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "id": "AU-001",
+      "name": "SQL Injection in Login",
+      "security_question": "Can user input reach SQL queries?",
+      "hypothesis_seeds": ["Try ' OR 1=1--", "Test UNION SELECT"],
+      "priority": "critical",
+      "source": "neon",
+      "scope": "authentication"
+    },
+    {
+      "id": "AU-002",
+      "name": "CORS Misconfiguration",
+      "security_question": "Does the app reflect arbitrary origins?",
+      "hypothesis_seeds": ["Send Origin: evil.com", "Check credentials flag"],
+      "priority": "medium",
+      "source": "neon",
+      "scope": "headers"
+    },
+    {
+      "id": "AU-003",
+      "name": "Missing Rate Limiting",
+      "security_question": "Can endpoints be brute-forced?",
+      "hypothesis_seeds": ["Rapid login attempts", "Check for 429"],
+      "priority": "low",
+      "source": "neon",
+      "scope": "authentication"
+    }
+  ]
+}

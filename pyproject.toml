@@ -1,0 +1,31 @@
+[project]
+name = "plum"
+version = "0.1.0"
+description = "Dynamic validation of neon SAST findings against live targets (plum)"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp",
+    "pydantic",
+    "httpx",
+    "cryptography",
+    "playwright",
+    "websockets",
+    "PyJWT",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = [
+    "ignore::jwt.warnings.InsecureKeyLengthWarning",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

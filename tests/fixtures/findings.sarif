@@ -1,0 +1,114 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "neon-scanner",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "AU-001",
+              "name": "SQL Injection in Login",
+              "shortDescription": {
+                "text": "User input reaches SQL queries without parameterization"
+              },
+              "properties": {
+                "severity": "Critical"
+              }
+            },
+            {
+              "id": "AU-002",
+              "name": "CORS Misconfiguration",
+              "shortDescription": {
+                "text": "Application reflects arbitrary Origin headers in CORS responses"
+              },
+              "properties": {
+                "severity": "Medium"
+              }
+            },
+            {
+              "id": "AU-003",
+              "name": "Missing Rate Limiting",
+              "shortDescription": {
+                "text": "Authentication endpoints lack rate limiting controls"
+              },
+              "properties": {
+                "severity": "Low"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "AU-001",
+          "level": "error",
+          "message": {
+            "text": "SQL injection vulnerability detected in login endpoint. User-supplied input is concatenated directly into SQL query without parameterization."
+          },
+          "properties": {
+            "audit-unit": "AU-001"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/auth/login.py"
+                },
+                "region": {
+                  "startLine": 42
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AU-002",
+          "level": "warning",
+          "message": {
+            "text": "CORS policy reflects the Origin header value from requests without validation, allowing cross-origin access from arbitrary domains."
+          },
+          "properties": {
+            "audit-unit": "AU-002"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/middleware/cors.py"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AU-003",
+          "level": "note",
+          "message": {
+            "text": "No rate limiting is applied to the authentication endpoints, allowing unlimited login attempts."
+          },
+          "properties": {
+            "audit-unit": "AU-003"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/auth/views.py"
+                },
+                "region": {
+                  "startLine": 88
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

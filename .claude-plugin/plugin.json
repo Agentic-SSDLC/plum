@@ -1,0 +1,5 @@
+{
+  "name": "plum",
+  "description": "Dynamic validation of neon SAST findings against live targets",
+  "version": "0.1.0"
+}

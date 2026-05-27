@@ -1,0 +1,24 @@
+{
+  "finding_id": "AU-001",
+  "audit_unit": "AU-001",
+  "verdict": "confirmed",
+  "confidence": 0.95,
+  "dast_severity": "Critical",
+  "evidence": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/login",
+        "headers": {},
+        "body": "user=' OR 1=1--",
+        "purpose": "SQL injection test"
+      },
+      "response_summary": "200 OK with admin data",
+      "indicator": "sqli_error",
+      "significance": "SQL error pattern in response"
+    }
+  ],
+  "steps": [],
+  "requests_made": 5,
+  "summary": "Confirmed SQL injection via login endpoint"
+}
